@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bağlantılarım</title>
+<meta name="theme-color" content="#0b5ed7">
+<meta name="description" content="SEMALİ ÇİZGİ DÜNYASI — tüm bağlantılar">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --c1:#0b5ed7; --c2:#0ea5c6; --c3:#2dd4bf; --c4:#38bdf8;
+    --ink:#0b3954; --card:#ffffffee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:"Nunito",system-ui,sans-serif;color:var(--ink);
+    min-height:100vh;min-height:100dvh;overflow-x:hidden;
+    background:linear-gradient(135deg,var(--c1),var(--c2) 45%,var(--c3));
+    background-size:300% 300%;animation:bg 16s ease-in-out infinite;
+  }
+  @keyframes bg{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
+  /* Özel arka plan görseli (links.js → background) */
+  .bgimg{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;pointer-events:none}
+  .bgimg::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0)}
+  body.custom-bg .blob{display:none}
+  body.custom-bg h1,body.custom-bg .bio,body.custom-bg footer{text-shadow:0 2px 8px #00000080}
+
+  /* Yüzen baloncuklar */
+  .blob{position:fixed;border-radius:50%;filter:blur(2px);opacity:.35;pointer-events:none;z-index:0;
+        animation:float 14s ease-in-out infinite}
+  .b1{width:260px;height:260px;background:#7dd3fc;top:-60px;left:-70px}
+  .b2{width:180px;height:180px;background:#99f6e4;bottom:8%;right:-50px;animation-delay:-4s}
+  .b3{width:110px;height:110px;background:#fff;top:38%;left:8%;opacity:.18;animation-delay:-8s}
+  .b4{width:70px;height:70px;background:#fde68a;top:14%;right:12%;opacity:.45;animation-delay:-2s}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-26px) scale(1.08)}}
+
+  main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:20px 16px 40px;
+       display:flex;flex-direction:column;align-items:center}
+
+  .hero{width:100%;position:relative;margin-bottom:62px}
+  .banner{width:100%;aspect-ratio:3/1;border-radius:28px;overflow:hidden;position:relative;
+          box-shadow:0 8px 0 #0b395426,0 16px 34px #0b395430;border:4px solid #ffffffcc;
+          background:
+            radial-gradient(circle at 15% 30%,#fde68a 0 9%,transparent 9.5%),
+            radial-gradient(circle at 82% 70%,#fff 0 6%,transparent 6.5%),
+            radial-gradient(circle at 60% 20%,#5eead4 0 5%,transparent 5.5%),
+            repeating-linear-gradient(-35deg,#ffffff22 0 10px,transparent 10px 22px),
+            linear-gradient(120deg,#38bdf8,#0b5ed7 55%,#2dd4bf)}
+  .banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .avatar{position:absolute;left:50%;bottom:-58px;transform:translateX(-50%);
+          width:124px;height:124px;border-radius:50%;padding:5px;
+          background:conic-gradient(from 0deg,#fde68a,#fff,#5eead4,#7dd3fc,#fde68a);
+          box-shadow:0 10px 26px #0b39544d}
+  .avatar>div{width:100%;height:100%;border-radius:50%;background:#fff;overflow:hidden;
+              display:grid;place-items:center;border:3px solid #fff}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  /* Kendi logonuz yüklenince: çerçevesiz, olduğu gibi */
+  .hero.has-logo{margin-bottom:118px}
+  .avatar.logo{width:168px;height:168px;bottom:-130px;padding:0;background:none;box-shadow:none;
+               filter:drop-shadow(0 10px 18px #0b395466);animation:bob 4s ease-in-out infinite}
+  .avatar.logo>div{background:none;border:0;overflow:visible}
+  .avatar.logo img{object-fit:contain}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+  .avatar span{font-family:"Baloo 2";font-weight:800;font-size:42px;
+               background:linear-gradient(135deg,var(--c1),var(--c3));-webkit-background-clip:text;color:transparent}
+
+  h1{font-family:"Baloo 2",sans-serif;font-weight:800;color:#fff;font-size:30px;margin-top:4px;
+     text-align:center;text-shadow:0 3px 0 #0b39542e}
+  .bio{color:#e0f7ff;font-weight:700;text-align:center;margin-top:4px;font-size:16px}
+
+  ul{list-style:none;width:100%;margin-top:28px;display:flex;flex-direction:column;gap:14px}
+  li{opacity:0;transform:translateY(18px) scale(.96);animation:pop .55s cubic-bezier(.2,1.4,.4,1) forwards}
+  @keyframes pop{to{opacity:1;transform:none}}
+
+  a.btn{--sh:#0b3954;display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;
+        border-radius:999px;padding:10px 18px 10px 10px;
+        font-weight:800;font-size:18px;letter-spacing:.2px;
+        box-shadow:0 6px 0 var(--sh),0 14px 24px #0b395433;
+        transition:transform .18s cubic-bezier(.2,1.6,.4,1),box-shadow .18s;
+        -webkit-tap-highlight-color:transparent}
+  a.btn:hover{transform:translateY(-3px) rotate(-.6deg)}
+  a.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--sh),0 6px 12px #0b395433}
+  .ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+      background:#ffffff2e;box-shadow:inset 0 0 0 2px #ffffff40}
+  .ic svg{width:24px;height:24px}
+  .t{flex:1;text-align:center;margin-right:46px}
+  a.btn:hover .ic{animation:wiggle .5s}
+  @keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+  /* TikTok'a özel: camgöbeği-pembe gölge */
+  a.btn.tiktok{box-shadow:-3px 6px 0 #25f4ee,3px 6px 0 #fe2c55,0 14px 24px #0b395433}
+  a.btn.tiktok:active{box-shadow:-2px 2px 0 #25f4ee,2px 2px 0 #fe2c55}
+  a.btn.tiktok .ic svg{filter:drop-shadow(-1.5px -1px 0 #25f4ee) drop-shadow(1.5px 1px 0 #fe2c55)}
+
+  footer{margin-top:36px;color:#e0f7ffcc;font-size:13px;font-weight:700}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}li{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+  <div class="bgimg" id="bgimg" hidden></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <main>
+    <div class="hero">
+      <div class="banner" id="banner"></div>
+      <div class="avatar"><div id="av"></div></div>
+    </div>
+    <h1 id="name"></h1>
+    <p class="bio" id="bio"></p>
+    <ul id="links"></ul>
+    <footer id="foot"></footer>
+  </main>
+
+<script src="icons.js"></script>
+<script src="links.js"></script>
+<script>
+  (function(){
+    var S = window.SITE;
+    document.title = S.name;
+    var B = S.design || {};
+    if (B.colors && B.colors.length >= 3) {
+      var r = document.documentElement.style;
+      r.setProperty('--c1', B.colors[0]); r.setProperty('--c2', B.colors[1]); r.setProperty('--c3', B.colors[2]);
+    }
+    if (B.nameColor) document.getElementById('name').style.color = B.nameColor;
+    if (B.bioColor) { document.getElementById('bio').style.color = B.bioColor; document.getElementById('foot').style.color = B.bioColor; }
+    if (B.bubbles === false) document.body.classList.add('custom-bg');
+    if (B.background) {
+      var t = new Image();
+      t.onload = function(){
+        var el = document.getElementById('bgimg');
+        el.style.backgroundImage = 'url("' + B.background + '")';
+        el.style.setProperty('--dim', B.darken || 0);
+        el.hidden = false; document.body.classList.add('custom-bg');
+      };
+      t.src = B.background;
+    }
+    document.getElementById('name').textContent = S.name;
+    var bio = document.getElementById('bio'); bio.textContent = S.bio; if (!S.bio) bio.hidden = true;
+    document.getElementById('foot').textContent = '© ' + new Date().getFullYear() + ' ' + S.name;
+
+    function initials(){
+      var sp = document.createElement('span');
+      sp.textContent = S.name.split(/\s+/).map(function(w){return w[0]||''}).slice(0,2).join('').toLocaleUpperCase('tr');
+      av.innerHTML = ''; av.appendChild(sp);
+    }
+    var av = document.getElementById('av');
+    if (S.avatar) {
+      var img = new Image(); img.alt = S.name; img.onerror = initials;
+      img.onload = function(){ av.parentNode.classList.add('logo'); document.querySelector('.hero').classList.add('has-logo'); };
+      img.src = S.avatar; av.appendChild(img);
+    } else initials();
+
+    if (S.banner) {
+      var bn = new Image(); bn.alt = ''; bn.onerror = function(){ bn.remove(); };
+      bn.src = S.banner; document.getElementById('banner').appendChild(bn);
+    }
+
+    var ul = document.getElementById('links');
+    S.links.forEach(function(l, i){
+      var li = document.createElement('li');
+      li.style.animationDelay = (0.08 * i + 0.1) + 's';
+      var a = document.createElement('a');
+      var br = window.BRAND[l.icon] || window.BRAND.link;
+      a.className = 'btn ' + (l.icon||''); a.href = l.url;
+      a.style.background = br.bg; a.style.setProperty('--sh', br.shadow);
+      if (!/^(mailto:|tel:)/.test(l.url)) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.innerHTML = '<span class="ic">' + window.iconSvg(l.icon) + '</span><span class="t"></span>';
+      a.querySelector('.t').textContent = l.title;
+      li.appendChild(a); ul.appendChild(li);
+    });
+  })();
+</script>
+</body>
+</html>
