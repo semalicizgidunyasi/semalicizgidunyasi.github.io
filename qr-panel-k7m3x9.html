@@ -53,6 +53,7 @@
 <body>
   <h1>QR Paneli</h1>
   <p class="sub">Bu sayfa sadece size özel — kimseyle paylaşmayın</p>
+  <p class="sub" style="margin-top:-16px;font-size:14px">İpucu: Ana sayfa QR'larına bir <b>kaynak etiketi</b> verin, hangi QR'ın kaç kez okutulduğunu istatistikte ayrı görürsünüz.</p>
 
   <div class="wrap">
     <div class="card">
@@ -60,6 +61,19 @@
       <input type="text" id="txt" spellcheck="false">
       <label>Hızlı seç</label>
       <div class="chips" id="chips"></div>
+
+      <div id="ownBox">
+        <label for="tag">Kaynak etiketi <span style="font-weight:700;color:#4b7489">(istatistikte ayrı görünür)</span></label>
+        <input type="text" id="tag" placeholder="ör. kartvizit, video-sonu, afis" spellcheck="false">
+        <div class="chips" id="tagChips" style="margin-top:8px"></div>
+        <label for="qlang">Açılış dili</label>
+        <select id="qlang">
+          <option value="">Otomatik (ziyaretçinin telefon dili)</option>
+          <option value="tr">Türkçe</option>
+          <option value="en">İngilizce</option>
+        </select>
+      </div>
+      <p class="hint" id="final" style="text-align:left;margin-top:10px;word-break:break-all"></p>
 
       <div class="row">
         <div><label>QR rengi</label><div class="color"><input type="color" id="fg" value="#0b3954"><code id="fgc"></code></div></div>
@@ -111,12 +125,32 @@
 
   // Hızlı seçim çipleri
   var presets = [{title:'Ana sayfam', url:S.url}].concat(S.links);
+  function tt(v){ return typeof v === 'object' ? (v.tr || '') : v; }
   presets.forEach(function(p){
-    var b = document.createElement('button'); b.className='chip'; b.textContent=p.title;
+    var b = document.createElement('button'); b.className='chip'; b.textContent=tt(p.title);
     b.onclick = function(){ $('txt').value = p.url; draw(); };
     $('chips').appendChild(b);
   });
   $('txt').value = S.url;
+  ['kartvizit','video-sonu','afis','instagram-bio','tisort'].forEach(function(t){
+    var b = document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=t;
+    b.onclick = function(){ $('tag').value = t; draw(); };
+    $('tagChips').appendChild(b);
+  });
+  function slug(v){
+    return (v||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s')
+      .replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
+  }
+  function isOwn(u){ return S.url && u.replace(/\/+$/,'') .indexOf(S.url.replace(/\/+$/,'')) === 0; }
+  function finalUrl(){
+    var u = ($('txt').value || '').trim();
+    if (!isOwn(u)) return u;
+    var q = [], t = slug($('tag').value), l = $('qlang').value;
+    if (t) q.push('qr=' + t);
+    if (l) q.push('lang=' + l);
+    if (!q.length) return u;
+    return u + (u.indexOf('?') < 0 ? '?' : '&') + q.join('&');
+  }
 
   document.querySelectorAll('#shape button').forEach(function(b){
     b.onclick = function(){
@@ -124,7 +158,7 @@
       b.classList.add('on'); st.shape = b.dataset.v; draw();
     };
   });
-  ['txt','fg','bg','transp','ec','margin','nologo'].forEach(function(id){
+  ['txt','tag','qlang','fg','bg','transp','ec','margin','nologo'].forEach(function(id){
     $(id).addEventListener('input', draw); $(id).addEventListener('change', draw);
   });
   $('logo').addEventListener('change', function(e){
@@ -150,7 +184,7 @@
 
   function make(){
     var q = qrcode(0, $('ec').value);
-    q.addData($('txt').value || ' '); q.make(); return q;
+    q.addData(finalUrl() || ' '); q.make(); return q;
   }
   function hasLogo(){ return st.logo && !$('nologo').checked; }
 
@@ -173,6 +207,8 @@
   function draw(){
     $('fgc').textContent = $('fg').value; $('bgc').textContent = $('bg').value;
     $('mv').textContent = $('margin').value;
+    $('ownBox').style.display = isOwn(($('txt').value||'').trim()) ? '' : 'none';
+    $('final').textContent = 'QR\'a yazılacak adres: ' + finalUrl();
     var q, cv = $('cv'), ctx = cv.getContext('2d');
     try { q = make(); } catch(e){ $('hint').innerHTML='<span class="warn">Metin çok uzun, kısaltın.</span>'; return; }
     $('hint').textContent = 'PNG 1024×1024 px · SVG baskı için sınırsız büyür';
@@ -198,7 +234,7 @@
     c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
 
   function fname(ext){
-    var t = ($('txt').value||'qr').replace(/^https?:\/\//,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,40);
+    var t = (slug($('tag').value) || $('txt').value||'qr').replace(/^https?:\/\//,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,40);
     return 'qr-' + (t||'kod') + '.' + ext;
   }
   function dl(href, name){ var a=document.createElement('a'); a.href=href; a.download=name; document.body.appendChild(a); a.click(); a.remove(); }

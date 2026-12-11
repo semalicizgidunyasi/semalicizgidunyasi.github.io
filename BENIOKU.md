@@ -16,6 +16,7 @@
 2. Bu klasördeki dosyaları yükleyin (önizleme PNG'leri ve bu dosya gerekmez).
 3. Birkaç dakika sonra site `https://semalicizgidunyasi.github.io/` adresinde açılır.
 4. QR paneli: `https://semalicizgidunyasi.github.io/qr-panel-k7m3x9.html`
+   Ana sayfa QR'larına **kaynak etiketi** verin (kartvizit, video-sonu…); istatistikte ayrı görünür.
 
 ## Logo ve banner
 Dosyaları tam bu adlarla klasöre koymanız yeterli. Eklenmezse sayfa baş harfleri ve desenli bir banner gösterir.
@@ -31,6 +32,30 @@ Farklı dosya adı/uzantı kullanırsanız `links.js` içindeki `avatar` ve `ban
 Görsel değiştirmek için: depoda **Add file → Upload files** ile aynı adlı yeni dosyayı yükleyin
 (`logo.png`, `banner.jpg`, `arkaplan.jpg`); eskisinin yerine geçer.
 Tarayıcı eski görseli gösterirse sayfayı yenileyin.
+
+## Sık yapacağınız güncellemeler (hepsi `links.js` içinde)
+- **Yeni bölüm çıktı:** `latestVideo` → `url` satırına videonun YouTube bağlantısını yapıştırın. Kapak otomatik gelir.
+- **Duyuru:** `announcement` → `tr` ve `en` yazılarını değiştirin. Kapatmak için ikisini de `""` yapın.
+- **E-posta butonu:** `contact` → `email` satırına adresinizi yazın.
+- **Konfeti / ses:** `confetti` ve `sound` satırlarını `true` / `false` yapın.
+
+## İstatistik (GoatCounter — ücretsiz, çerezsiz)
+1. **goatcounter.com** → **Sign up**. "Code" kısmına `semalicizgidunyasi` yazın (alınmışsa başka bir ad).
+2. `links.js` → `stats: { goatcounter: "semalicizgidunyasi" }` yapın.
+3. Panel: `https://semalicizgidunyasi.goatcounter.com`
+
+Panelde görecekleriniz:
+| Görünen ad | Anlamı |
+|---|---|
+| `/` | Sayfa ziyaretleri (ülke, cihaz, tarayıcı, ekran boyutu dahil) |
+| Referrers → `QR: kartvizit` | Hangi QR'dan kaç kişi geldi |
+| `qr-okutma/…` | QR okutma sayısı, etiket etiket |
+| `tik/TikTok`, `tik/Instagram`, `tik/YouTube` | Hangi butona kaç kez basıldı |
+| `tik/son-video`, `tik/e-posta` | Video kartı ve e-posta tıklamaları |
+| `paylas` | Paylaş butonu kullanımı |
+| `dil/tr`, `dil/en` | Ziyaretçilerin dili |
+
+GoatCounter kişisel veri ve çerez kullanmaz; çocuklara yönelik bir sayfa için uygundur.
 
 ## Gizli adres hakkında
 Panel sitede hiçbir yerden bağlantı almaz ve arama motorlarına kapalıdır (`noindex`).
