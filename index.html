@@ -172,8 +172,9 @@
   <canvas id="fx"></canvas>
   <div class="toast" id="toast"></div>
 
-<script src="icons.js"></script>
-<script src="links.js"></script>
+<script src="icons.js?v=3"></script>
+<!-- links.js her açılışta taze yüklenir (önbellek sorunu olmasın) -->
+<script>document.write('<script src="links.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function(){
   var S = window.SITE, B = S.design || {}, $ = function(id){ return document.getElementById(id); };

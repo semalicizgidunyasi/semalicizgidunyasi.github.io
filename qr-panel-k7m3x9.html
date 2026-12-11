@@ -112,7 +112,8 @@
   </div>
 
 <script src="qrcode.js"></script>
-<script src="links.js"></script>
+<!-- links.js her açılışta taze yüklenir (önbellek sorunu olmasın) -->
+<script>document.write('<script src="links.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function(){
   qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
