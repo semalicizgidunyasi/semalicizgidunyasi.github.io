@@ -125,24 +125,6 @@
   @keyframes marq{to{transform:translateX(-50%)}}
   body.has-ann main{padding-top:96px}
 
-  /* ---------- Son video kartı ---------- */
-  .video{display:block;width:100%;margin-top:24px;text-decoration:none;color:var(--ink);
-         background:#fff;border-radius:24px;padding:10px;box-shadow:0 6px 0 #0b395433,0 14px 28px #0b395433;
-         transition:transform .18s cubic-bezier(.2,1.6,.4,1);-webkit-tap-highlight-color:transparent}
-  .video:hover{transform:translateY(-3px) rotate(.5deg)}
-  .video:active{transform:translateY(3px)}
-  .thumb{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0b3954}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .play{position:absolute;inset:0;display:grid;place-items:center}
-  .play i{width:64px;height:64px;border-radius:50%;background:#ff0000;display:grid;place-items:center;
-          box-shadow:0 6px 18px #0007;animation:pulse 1.8s ease-in-out infinite}
-  .play i::after{content:"";margin-left:5px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
-  @keyframes pulse{50%{transform:scale(1.1)}}
-  .badge{position:absolute;top:10px;left:10px;background:#facc15;color:#3b1d00;font-weight:800;font-size:13px;
-         padding:4px 10px;border-radius:999px;box-shadow:0 2px 0 #b45309}
-  .vt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 6px 4px;font-weight:800;font-size:16px}
-  .vt b{flex:none;background:#ff0000;color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
-
   /* ---------- E-posta butonu ---------- */
   a.btn.contact{background:#ffffffeb;color:var(--ink);--sh:#0b395455}
   a.btn.contact .ic{background:linear-gradient(135deg,#f59e0b,#fb923c);color:#fff;box-shadow:none}
@@ -184,10 +166,6 @@
     </div>
     <h1 id="name"></h1>
     <p class="bio" id="bio"></p>
-    <a class="video" id="video" hidden>
-      <div class="thumb"><img id="vimg" alt=""><span class="badge" id="vbadge"></span><div class="play"><i></i></div></div>
-      <div class="vt"><span id="vtitle"></span><b id="vwatch"></b></div>
-    </a>
     <ul id="links"></ul>
     <footer id="foot"></footer>
   </main>
@@ -203,37 +181,16 @@
 
   // ---------- Dil ----------
   var UI = {
-    tr: { share:"Paylaş", copied:"Bağlantı kopyalandı!", newEp:"🎬 Yeni bölüm", watch:"İzle ▶", soundOn:"Sesi kapat", soundOff:"Sesi aç" },
-    en: { share:"Share",  copied:"Link copied!",         newEp:"🎬 New episode", watch:"Watch ▶", soundOn:"Mute",       soundOff:"Unmute" }
+    tr: { share:"Paylaş", copied:"Bağlantı kopyalandı!", soundOn:"Sesi kapat", soundOff:"Sesi aç" },
+    en: { share:"Share",  copied:"Link copied!",         soundOn:"Mute",       soundOff:"Unmute" }
   };
   var lang = params.get('lang') || localStorage.getItem('lang') ||
              ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
   if (!UI[lang]) lang = 'tr';
   function tx(v){ return (v && typeof v === 'object') ? (v[lang] != null ? v[lang] : (v.tr || '')) : (v || ''); }
 
-  // ---------- İstatistik (GoatCounter) ----------
-  var GC = S.stats && S.stats.goatcounter;
-  var qrSrc = params.get('qr');
-  function track(path, title){
-    if (!GC) return;
-    var send = function(){ window.goatcounter.count({ path: path, title: title || path, event: true }); };
-    if (window.goatcounter && window.goatcounter.count) send(); else (window.__gcq = window.__gcq || []).push(send);
-  }
-  if (GC) {
-    window.goatcounter = { no_onload: true };
-    var gs = document.createElement('script');
-    gs.async = true; gs.src = 'https://gc.zgo.at/count.js';
-    gs.setAttribute('data-goatcounter', 'https://' + GC + '.goatcounter.com/count');
-    gs.onload = function(){
-      window.goatcounter.count({ path: '/', title: 'Ana sayfa', referrer: qrSrc ? ('QR: ' + qrSrc) : document.referrer });
-      if (qrSrc) window.goatcounter.count({ path: 'qr-okutma/' + qrSrc, title: 'QR okutuldu: ' + qrSrc, event: true });
-      window.goatcounter.count({ path: 'dil/' + lang, title: 'Dil: ' + lang, event: true });
-      (window.__gcq || []).forEach(function(f){ f(); }); window.__gcq = [];
-    };
-    document.head.appendChild(gs);
-  }
-  // Adres çubuğunu temizle (paylaşılan bağlantı QR etiketi taşımasın)
-  if (qrSrc || params.get('lang')) history.replaceState(null, '', location.pathname);
+  // Adres çubuğunu temizle
+  if (params.get('lang')) history.replaceState(null, '', location.pathname);
 
   // ---------- Görünüm ----------
   if (B.colors && B.colors.length >= 3) {
@@ -267,18 +224,6 @@
     bn.src = S.banner; $('banner').appendChild(bn);
   }
 
-  // ---------- Son video ----------
-  function ytId(u){
-    var m = (u || '').match(/(?:youtu\.be\/|v=|shorts\/|live\/|embed\/)([\w-]{11})/); return m ? m[1] : '';
-  }
-  var V = S.latestVideo || {};
-  if (V.url) {
-    var id = ytId(V.url), v = $('video');
-    v.href = V.url; v.hidden = false;
-    $('vimg').src = V.thumbnail || (id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : (S.banner || ''));
-    v.addEventListener('click', function(e){ go(e, v, 'tik/son-video', 'Son video'); });
-  }
-
   // ---------- Butonlar ----------
   var ul = $('links');
   function addBtn(o, i){
@@ -288,19 +233,18 @@
     a.className = 'btn ' + (o.icon || '') + (o.cls ? ' ' + o.cls : ''); a.href = o.url;
     if (!o.cls) { a.style.background = br.bg; a.style.setProperty('--sh', br.shadow); }
     a.innerHTML = '<span class="ic">' + window.iconSvg(o.icon) + '</span><span class="t"></span>';
-    a.addEventListener('click', function(e){ go(e, a, 'tik/' + (o.key || o.icon), tx(o.title)); });
+    a.addEventListener('click', function(e){ go(e, a); });
     a._title = o.title;
     li.appendChild(a); ul.appendChild(li);
   }
   S.links.forEach(function(l, i){ addBtn({ title:l.title, url:l.url, icon:l.icon, key:(typeof l.title === 'string' ? l.title : l.icon) }, i); });
   var C = S.contact || {};
-  if (C.email) addBtn({ title:C.label, url:'mailto:' + C.email, icon:'mail', cls:'contact', key:'e-posta' }, S.links.length);
+  if (C.email) addBtn({ title:C.label, url:'mailto:' + C.email + (C.subject ? '?subject=' + encodeURIComponent(tx(C.subject)) : ''), icon:'mail', cls:'contact', key:'e-posta' }, S.links.length);
 
-  // Tıklama: konfeti + ses + sayım, sonra aynı sekmede aç
-  function go(e, el, path, title){
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) { track(path, title); return; }
+  // Tıklama: konfeti + ses, sonra aynı sekmede aç
+  function go(e, el){
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) { return; }
     e.preventDefault();
-    track(path, title);
     var rc = el.getBoundingClientRect();
     burst(e.clientX || rc.left + rc.width / 2, e.clientY || rc.top + rc.height / 2);
     pop();
@@ -362,7 +306,6 @@
   if (S.sound === false) $('snd').hidden = true;
   $('snd').onclick = function(){
     soundOn = !soundOn; localStorage.setItem('sound', soundOn ? 'on' : 'off'); render(); if (soundOn) pop();
-    track('ses/' + (soundOn ? 'acik' : 'kapali'), 'Ses ' + (soundOn ? 'açıldı' : 'kapatıldı'));
   };
 
   // ---------- Paylaş ----------
@@ -370,7 +313,6 @@
   function toast(m){ var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 2200); }
   $('share').onclick = function(){
     var url = S.url || location.origin + location.pathname, data = { title: S.name || document.title, text: tx(S.bio), url: url };
-    track('paylas', 'Paylaş butonu');
     if (navigator.share) { navigator.share(data).catch(function(){}); return; }
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ toast(UI[lang].copied); },
       function(){ prompt(UI[lang].copied, url); });
@@ -379,7 +321,6 @@
   // ---------- Dil düğmesi ----------
   $('lang').onclick = function(){
     lang = lang === 'tr' ? 'en' : 'tr'; localStorage.setItem('lang', lang); render();
-    track('dil-degisti/' + lang, 'Dil değiştirildi: ' + lang);
   };
 
   // ---------- Yazıları dile göre doldur ----------
@@ -394,7 +335,6 @@
     $('snd').innerHTML = soundOn ? ICON_ON : ICON_OFF; $('snd').setAttribute('aria-label', soundOn ? u.soundOn : u.soundOff);
     document.querySelectorAll('#lang span').forEach(function(s){ s.classList.toggle('on', s.dataset.l === lang); });
     document.querySelectorAll('#links a.btn').forEach(function(a){ a.querySelector('.t').textContent = tx(a._title); });
-    $('vbadge').textContent = u.newEp; $('vwatch').textContent = u.watch; $('vtitle').textContent = tx(V.title);
     var ann = tx(S.announcement);
     document.body.classList.toggle('has-ann', !!ann); $('ann').hidden = !ann;
     if (ann) {

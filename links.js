@@ -27,16 +27,6 @@ window.SITE = {
     en: "🎬 New episode every week!  ⭐  Don't forget to subscribe!"
   },
 
-  // ---------- SON VİDEO KARTI ----------
-  // Yeni bölüm çıkınca sadece "url" satırını değiştirin; kapak resmi YouTube'dan otomatik gelir.
-  // Göstermek istemezseniz url'yi "" yapın.
-  latestVideo: {
-    url: "",
-    title: { tr: "Yeni bölüm yayında!", en: "New episode is out!" },
-    // İsterseniz kendi kapak görselinizi koyun (ör. "kapak.jpg"); boşsa YouTube kapağı kullanılır.
-    thumbnail: ""
-  },
-
   // ---------- SOSYAL MEDYA BUTONLARI ----------
   // icon seçenekleri (her biri kendi marka rengiyle gelir):
   // instagram, youtube, tiktok, x, whatsapp, facebook, pinterest, spotify,
@@ -50,7 +40,7 @@ window.SITE = {
   // ---------- İŞ BİRLİĞİ E-POSTA BUTONU ----------
   // E-posta adresinizi yazın; boş bırakırsanız buton görünmez.
   contact: {
-    email: "",
+    email: "semalicizgidunyasi@gmail.com",
     label: { tr: "İş birliği için e-posta", en: "Business inquiries" },
     subject: { tr: "İş birliği", en: "Collaboration" }
   },
@@ -58,11 +48,6 @@ window.SITE = {
   // ---------- EĞLENCE ----------
   confetti: true,   // butona basınca yıldız-konfeti patlaması
   sound: true,      // tıklama sesi (ziyaretçi sağ üstten kapatabilir)
-
-  // ---------- İSTATİSTİK (GoatCounter) ----------
-  // goatcounter.com'da açtığınız hesabın kodunu yazın (ör. "semalicizgidunyasi").
-  // Boş bırakırsanız hiçbir sayım yapılmaz.
-  stats: { goatcounter: "" },
 
   // ---------- GÖRÜNÜM / ARKA PLAN ----------
   design: {
