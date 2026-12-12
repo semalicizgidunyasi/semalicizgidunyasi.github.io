@@ -19,6 +19,7 @@
     --ink:#0b3954; --card:#ffffffee;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   html,body{min-height:100%}
   body{
     font-family:"Nunito",system-ui,sans-serif;color:var(--ink);
@@ -287,7 +288,7 @@
   }
 
   // ---------- Ses (dosya gerekmez, tarayıcıda üretilir) ----------
-  var soundOn = S.sound !== false && localStorage.getItem('sound') !== 'off', ac;
+  var soundOn = S.sound !== false && (S.soundButton === false || localStorage.getItem('sound') !== 'off'), ac;
   function pop(){
     if (!soundOn) return;
     try {
@@ -304,7 +305,7 @@
   }
   var ICON_ON  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
   var ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
-  if (S.sound === false) $('snd').hidden = true;
+  if (S.sound === false || S.soundButton === false) $('snd').hidden = true;
   $('snd').onclick = function(){
     soundOn = !soundOn; localStorage.setItem('sound', soundOn ? 'on' : 'off'); render(); if (soundOn) pop();
   };

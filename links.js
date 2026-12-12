@@ -47,7 +47,8 @@ window.SITE = {
 
   // ---------- EĞLENCE ----------
   confetti: true,   // butona basınca yıldız-konfeti patlaması
-  sound: true,      // tıklama sesi (ziyaretçi sağ üstten kapatabilir)
+  sound: true,      // tıklama sesi
+  soundButton: false, // sağ üstteki ses aç/kapat butonu (true = görünür, false = gizli)
 
   // ---------- GÖRÜNÜM / ARKA PLAN ----------
   design: {
